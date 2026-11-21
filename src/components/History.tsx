@@ -54,7 +54,7 @@ export function History({ userId, householdId }: { userId: string; householdId: 
                 role="tab"
                 aria-selected={range === r}
                 onClick={() => setRange(r)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-medium ${range === r ? "bg-you text-black" : "text-muted"}`}
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium ${range === r ? "bg-you-gradient font-semibold text-black" : "text-muted"}`}
               >
                 {r === 365 ? "1y" : `${r}d`}
               </button>

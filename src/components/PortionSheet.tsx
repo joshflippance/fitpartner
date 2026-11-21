@@ -26,7 +26,7 @@ export function PortionSheet({
   const valid = Number.isFinite(effective) && effective > 0 && effective <= 5;
 
   return (
-    <div className="fixed inset-0 z-20 flex items-end justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="portion-title">
+    <div className="fixed inset-0 z-20 flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="portion-title">
       <div className="w-full max-w-md space-y-4 rounded-3xl border border-line bg-surface p-5">
         <div>
           <h2 id="portion-title" className="text-lg font-semibold">Add {meal.name}</h2>
@@ -43,7 +43,7 @@ export function PortionSheet({
                 setFactor(p);
                 setCustom("");
               }}
-              className={`h-11 rounded-xl text-sm font-medium tabular-nums ${!custom && factor === p ? "bg-you text-black" : "bg-surface-2 text-text"}`}
+              className={`h-11 rounded-xl text-sm font-medium tabular-nums ${!custom && factor === p ? "bg-you-gradient font-semibold text-black" : "bg-surface-2 text-text"}`}
             >
               {p}×
             </button>

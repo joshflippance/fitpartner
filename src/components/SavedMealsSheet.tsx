@@ -58,7 +58,7 @@ export function SavedMealsSheet({
   );
 
   return (
-    <div className="fixed inset-0 z-20 flex items-end justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="saved-title">
+    <div className="fixed inset-0 z-20 flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="saved-title">
       <div className="max-h-[85vh] w-full max-w-md space-y-4 overflow-y-auto rounded-3xl border border-line bg-surface p-5">
         <div className="flex items-start justify-between gap-3">
           <div>

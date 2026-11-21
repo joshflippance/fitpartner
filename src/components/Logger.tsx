@@ -179,7 +179,7 @@ export function Logger({ userId, householdId }: { userId: string; householdId: s
               setTab(t.id);
               setEditing(null);
             }}
-            className={`h-10 rounded-xl text-sm font-medium transition ${tab === t.id ? "bg-you text-black" : "text-muted"}`}
+            className={`h-10 rounded-xl text-sm font-medium transition ${tab === t.id ? "bg-you-gradient font-semibold text-black" : "text-muted"}`}
           >
             {t.label}
           </button>

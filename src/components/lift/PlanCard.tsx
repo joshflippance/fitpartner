@@ -149,7 +149,7 @@ export function PlanCard({
             <button
               onClick={() => setJoint(!joint)}
               aria-pressed={joint}
-              className={`rounded-full px-3 py-1.5 text-sm ${joint ? "bg-partner font-medium text-black" : "border border-line"}`}
+              className={`rounded-full px-3 py-1.5 text-sm ${joint ? "bg-partner-gradient font-semibold text-black" : "border border-line"}`}
             >
               {joint ? `With ${partner.display_name}` : `Train with ${partner.display_name}`}
             </button>

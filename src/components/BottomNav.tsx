@@ -14,7 +14,7 @@ const TABS = [
 export function BottomNav() {
   const path = usePathname();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-10 mx-auto w-full max-w-md border-t border-line bg-bg/90 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+    <nav className="fixed inset-x-0 bottom-0 z-10 mx-auto w-full max-w-md border-t border-line bg-white/90 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-16px_rgb(16_24_40/0.25)] backdrop-blur">
       <ul className="grid grid-cols-5">
         {TABS.map((t) => {
           const active = t.href === "/" ? path === "/" : path.startsWith(t.href);
@@ -22,8 +22,9 @@ export function BottomNav() {
             <li key={t.href}>
               <Link
                 href={t.href}
-                className={`flex flex-col items-center gap-1 py-3 text-xs ${active ? "text-you" : "text-muted"}`}
+                className={`relative flex flex-col items-center gap-1 py-3 text-xs ${active ? "font-semibold text-you" : "text-muted"}`}
               >
+                {active && <span aria-hidden className="absolute inset-x-5 top-0 h-1 rounded-b-full bg-accent-gradient" />}
                 <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                   <path d={t.icon} />
                 </svg>

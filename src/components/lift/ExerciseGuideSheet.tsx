@@ -16,7 +16,7 @@ export function ExerciseThumb({ name }: { name: string }) {
 export function ExerciseGuideSheet({ name, onClose }: { name: string; onClose: () => void }) {
   const g = guideFor(name);
   return (
-    <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="guide-title" onClick={onClose}>
+    <div className="fixed inset-0 z-30 flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="guide-title" onClick={onClose}>
       <div className="max-h-[88vh] w-full max-w-md space-y-4 overflow-y-auto rounded-3xl border border-line bg-surface p-5" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
           <h2 id="guide-title" className="text-lg font-semibold">{name}</h2>

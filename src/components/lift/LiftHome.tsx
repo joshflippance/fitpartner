@@ -253,7 +253,7 @@ function RoutineList({
           <button
             onClick={() => onStart(r)}
             disabled={disabled || count(r.id) === 0}
-            className="shrink-0 rounded-full bg-you px-4 py-2 text-sm font-medium text-black disabled:opacity-40"
+            className="shrink-0 rounded-full bg-you-gradient px-4 py-2 text-sm font-semibold text-black disabled:opacity-40"
           >
             Start
           </button>
@@ -269,7 +269,7 @@ export function Chip({ active, onClick, children }: { active: boolean; onClick: 
       role="radio"
       aria-checked={active}
       onClick={onClick}
-      className={`rounded-full px-3 py-1.5 text-sm ${active ? "bg-you font-medium text-black" : "border border-line bg-surface-2 text-text"}`}
+      className={`rounded-full px-3 py-1.5 text-sm ${active ? "bg-you-gradient font-semibold text-black" : "border border-line bg-surface-2 text-text"}`}
     >
       {children}
     </button>

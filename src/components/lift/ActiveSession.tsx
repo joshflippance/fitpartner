@@ -315,7 +315,7 @@ export function ActiveSession({ workoutId, userId }: { workoutId: string; userId
                     <span className="text-sm text-muted">{n}</span>
                     <span className="h-10 rounded-xl bg-you/10 px-3 leading-10">{fmt(fromKg(done.weight_kg, unit), unit)}</span>
                     <span className="h-10 rounded-xl bg-you/10 px-3 leading-10">{done.reps}</span>
-                    <span className="flex size-10 items-center justify-center rounded-xl bg-you text-black" aria-label="Logged">✓</span>
+                    <span className="flex size-10 items-center justify-center rounded-xl bg-you-gradient font-semibold text-black" aria-label="Logged">✓</span>
                   </button>
                 );
               }
@@ -348,7 +348,7 @@ export function ActiveSession({ workoutId, userId }: { workoutId: string; userId
                   />
                   {isEditing ? (
                     <span className="flex gap-1">
-                      <button onClick={() => void logSet(exerciseId, n, draft, done)} className="flex size-10 items-center justify-center rounded-xl bg-you text-black" aria-label="Save set">✓</button>
+                      <button onClick={() => void logSet(exerciseId, n, draft, done)} className="flex size-10 items-center justify-center rounded-xl bg-you-gradient font-semibold text-black" aria-label="Save set">✓</button>
                     </span>
                   ) : (
                     <button
@@ -545,7 +545,7 @@ function TimedSection({
                   onClick={() => !finished && onToggle(i, section)}
                   disabled={finished}
                   aria-label={done ? `Undo ${ex?.name}` : `Mark ${ex?.name} done`}
-                  className={`flex size-8 items-center justify-center rounded-full text-sm ${done ? "bg-you text-black" : "border border-line text-muted"}`}
+                  className={`flex size-8 items-center justify-center rounded-full text-sm ${done ? "bg-you-gradient font-semibold text-black" : "border border-line text-muted"}`}
                 >
                   ✓
                 </button>

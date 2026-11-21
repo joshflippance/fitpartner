@@ -25,7 +25,7 @@ export function ProgressBar({
         </span>
       </div>
       <div
-        className="h-3 overflow-hidden rounded-full bg-surface-2"
+        className="h-3.5 overflow-hidden rounded-full bg-surface-2"
         role="progressbar"
         aria-label={label}
         aria-valuenow={Math.round(value)}
@@ -33,7 +33,7 @@ export function ProgressBar({
         aria-valuemax={target}
       >
         <div
-          className={`h-full rounded-full transition-[width] duration-500 ${color === "you" ? "bg-you" : "bg-partner"}`}
+          className={`h-full rounded-full transition-[width] duration-500 ${color === "you" ? "bg-you-gradient" : "bg-partner-gradient"}`}
           style={{ width: `${pct}%` }}
         />
       </div>

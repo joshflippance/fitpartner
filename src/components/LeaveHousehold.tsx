@@ -18,7 +18,7 @@ export function LeaveHousehold({ householdName, isLastMember }: { householdName:
   }
 
   return (
-    <div className="fixed inset-0 z-20 flex items-end justify-center bg-black/60 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="leave-title">
+    <div className="fixed inset-0 z-20 flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px] p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="leave-title">
       <div className="w-full max-w-md space-y-4 rounded-3xl border border-line bg-surface p-5">
         <h2 id="leave-title" className="text-lg font-semibold">Leave {householdName}?</h2>
         {isLastMember ? (

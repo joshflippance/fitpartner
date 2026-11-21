@@ -1,16 +1,39 @@
 @import "tailwindcss";
 
+/*
+ * Bright and light theme (Josh's choice, 2026-11-21).
+ * Fills use the bright colors; text uses the deeper "ink" shades so it stays readable on white (WCAG AA).
+ */
 :root {
-  --bg: #0b0d10;
-  --surface: #14171c;
-  --surface-2: #1c2027;
-  --border: #262b33;
-  --text: #f2f4f7;
-  --muted: #8b93a1;
-  --you: #c6f432;      /* signed-in user */
-  --partner: #ff8a65;  /* partner */
-  --danger: #ff5c5c;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --surface-2: #f2f4ee;
+  --border: #e4e7df;
+  --text: #15171c;
+  --muted: #5f6672;
+
+  --you: #16a34a;       /* signed-in user: electric green */
+  --you-2: #a3e635;     /* gradient partner: lime */
+  --you-ink: #15803d;   /* text on light backgrounds */
+  --partner: #ff6b4a;   /* partner: coral */
+  --partner-2: #ffa07a; /* gradient partner: peach */
+  --partner-ink: #c2410c;
+  --danger: #dc2626;
+
+  --flame-1: #f59e0b;
+  --flame-2: #ea580c;
+  --flame-3: #dc2626;
+
+  /* Section accents for card strips; set per tab by AccentScope. */
+  --accent-a: var(--you);
+  --accent-b: var(--you-2);
 }
+
+[data-section="today"] { --accent-a: #16a34a; --accent-b: #ff6b4a; }
+[data-section="log"] { --accent-a: #16a34a; --accent-b: #a3e635; }
+[data-section="lift"] { --accent-a: #0ea5e9; --accent-b: #6366f1; }
+[data-section="history"] { --accent-a: #8b5cf6; --accent-b: #ec4899; }
+[data-section="settings"] { --accent-a: #f59e0b; --accent-b: #ff6b4a; }
 
 @theme inline {
   --color-bg: var(--bg);
@@ -26,13 +49,41 @@
   --font-mono: var(--font-geist-mono);
 }
 
+@utility bg-you-gradient {
+  background-image: linear-gradient(120deg, var(--you), var(--you-2));
+}
+@utility bg-partner-gradient {
+  background-image: linear-gradient(120deg, var(--partner), var(--partner-2));
+}
+@utility bg-accent-gradient {
+  background-image: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+}
+@utility bg-flame-gradient {
+  background-image: linear-gradient(135deg, var(--flame-2), var(--flame-3));
+}
+/* Buttons carry white text, so their gradient stays in the deeper greens (contrast 5.0 to 5.5). */
+@utility bg-button-gradient {
+  background-image: linear-gradient(120deg, #15803d, #0f766e);
+}
+
 html,
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(900px 360px at 15% -120px, rgb(163 230 53 / 0.22), transparent 70%),
+    radial-gradient(800px 320px at 95% -80px, rgb(255 107 74 / 0.16), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
   color: var(--text);
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
 }
+
+/*
+ * Text in the brand colors uses the ink shades. Unlayered, so it wins over the generated utilities;
+ * fills (bg-you, stroke) keep the bright colors.
+ */
+.text-you { color: var(--you-ink); }
+.text-partner { color: var(--partner-ink); }
 
 /* Keep numeric inputs tidy on iOS */
 input[type="number"]::-webkit-inner-spin-button,

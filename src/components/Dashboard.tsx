@@ -120,16 +120,27 @@ export function Dashboard({
 
 function StreakCard({ data, members, userId }: { data: WeeklyStreak; members: Profile[]; userId: string }) {
   return (
-    <Card className="bg-gradient-to-br from-surface to-surface-2">
-      <div className="flex items-center justify-between">
+    <Card accent="flame" className="bg-gradient-to-br from-white via-white to-orange-50">
+      <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-muted">Shared weekly streak</p>
-          <p className="mt-1 text-xs text-muted/70">Weeks you both hit your targets</p>
+          <p className="text-sm font-semibold">Shared weekly streak</p>
+          <p className="mt-1 text-xs text-muted">Weeks you both hit your targets</p>
         </div>
-        <p className="flex items-baseline gap-1">
-          <span className="text-5xl font-semibold tabular-nums">{data.streak}</span>
-          <span className="text-muted">{data.streak === 1 ? "week" : "weeks"}</span>
-        </p>
+        <div
+          className="flex shrink-0 items-center gap-2 rounded-2xl bg-flame-gradient py-2 pl-3 pr-4 text-white shadow-[0_8px_20px_-8px_rgb(234_88_12/0.7)]"
+          aria-label={`${data.streak} ${data.streak === 1 ? "week" : "weeks"} streak`}
+        >
+          <svg viewBox="0 0 24 24" className="size-9" aria-hidden>
+            <path
+              fill="currentColor"
+              d="M12.5 2.2c.4 3-1 4.6-2.4 6.2C8.6 10 7 11.7 7 14.6 7 18.1 9.4 21 12.6 21c3.4 0 5.9-2.6 5.9-6.3 0-2.6-1.3-4.5-2.6-5.9-.2 1.6-.9 2.7-2.1 3.3.3-3.6-.1-7.3-1.3-9.9Zm-.3 11.2c.9 1.1 2.6 2 2.6 4 0 1.5-1.1 2.6-2.4 2.6s-2.4-1-2.4-2.5c0-1.6 1.2-2.4 2.2-4.1Z"
+            />
+          </svg>
+          <span className="flex items-baseline gap-1">
+            <span className="text-4xl font-bold tabular-nums">{data.streak}</span>
+            <span className="text-sm font-semibold">{data.streak === 1 ? "week" : "weeks"}</span>
+          </span>
+        </div>
       </div>
 
       <div className="mt-4 space-y-2 border-t border-line pt-3">
@@ -144,7 +155,7 @@ function StreakCard({ data, members, userId }: { data: WeeklyStreak; members: Pr
                   {Array.from({ length: m.weekly_workout_target }, (_, i) => (
                     <span
                       key={i}
-                      className={`size-2.5 rounded-full ${i < done ? (isYou ? "bg-you" : "bg-partner") : "bg-line"}`}
+                      className={`size-3 rounded-full ${i < done ? (isYou ? "bg-you-gradient" : "bg-partner-gradient") : "bg-line"}`}
                     />
                   ))}
                 </span>
@@ -190,10 +201,10 @@ function PersonCard({
   const weightHidden = !isYou && !profile.share_weight;
 
   return (
-    <Card>
+    <Card accent={color}>
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="flex items-center gap-2 font-medium">
-          <span className={`size-2.5 rounded-full ${color === "you" ? "bg-you" : "bg-partner"}`} />
+        <h2 className="flex items-center gap-2 font-semibold">
+          <span className={`size-3 rounded-full ${color === "you" ? "bg-you-gradient" : "bg-partner-gradient"}`} />
           {profile.display_name}
           {isYou && <span className="text-xs text-muted">(you)</span>}
         </h2>
@@ -294,7 +305,7 @@ function ReviewCard({
               <button onClick={() => onReview(w.id, false)} className="rounded-full px-3 py-1.5 text-xs text-muted">
                 Not this time
               </button>
-              <button onClick={() => onReview(w.id, true)} className="rounded-full bg-you px-3 py-1.5 text-xs font-medium text-black">
+              <button onClick={() => onReview(w.id, true)} className="rounded-full bg-you-gradient px-3 py-1.5 text-xs font-semibold text-black">
                 Count it
               </button>
             </span>

@@ -84,7 +84,7 @@ function Toggle({ name, label, defaultChecked }: { name: string; label: string; 
       />
       <span
         aria-hidden
-        className="relative h-7 w-12 shrink-0 rounded-full bg-surface-2 ring-1 ring-line transition peer-checked:bg-you peer-focus-visible:ring-2 peer-focus-visible:ring-you after:absolute after:left-1 after:top-1 after:size-5 after:rounded-full after:bg-text after:transition peer-checked:after:translate-x-5 peer-checked:after:bg-black"
+        className="relative h-7 w-12 shrink-0 rounded-full bg-surface-2 ring-1 ring-line transition peer-checked:bg-you peer-focus-visible:ring-2 peer-focus-visible:ring-you after:absolute after:left-1 after:top-1 after:size-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5"
       />
     </label>
   );

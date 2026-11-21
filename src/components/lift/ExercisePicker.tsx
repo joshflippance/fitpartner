@@ -45,7 +45,7 @@ export function ExerciseList({
           <button
             key={m.id}
             onClick={() => setMuscle(m.id)}
-            className={`shrink-0 rounded-full px-3 py-1 text-xs ${muscle === m.id ? "bg-you font-medium text-black" : "bg-surface-2 text-muted"}`}
+            className={`shrink-0 rounded-full px-3 py-1 text-xs ${muscle === m.id ? "bg-you-gradient font-semibold text-black" : "bg-surface-2 text-muted"}`}
           >
             {m.label}
           </button>
@@ -104,7 +104,7 @@ export function ExercisePicker({
   onClose: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/60" role="dialog" aria-modal="true" aria-label="Add exercise">
+    <div className="fixed inset-0 z-30 flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-label="Add exercise">
       <div className="flex max-h-[85dvh] w-full max-w-md flex-col rounded-t-3xl border border-line bg-surface p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-lg font-semibold">Add exercise</h2>

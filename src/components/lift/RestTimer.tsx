@@ -44,7 +44,7 @@ export function RestTimer({
     >
       <div
         className={`flex items-center justify-between rounded-2xl border px-4 py-3 shadow-lg ${
-          remaining === 0 ? "border-you bg-you text-black" : "border-line bg-surface-2"
+          remaining === 0 ? "border-transparent bg-button-gradient text-white" : "border-line bg-white"
         }`}
       >
         <span className="text-sm">{remaining === 0 ? doneLabel : label}</span>
