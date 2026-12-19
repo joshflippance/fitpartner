@@ -50,17 +50,21 @@ export function Card({
   className,
   children,
   accent = true,
+  flush = false,
 }: {
   className?: string;
   children: ReactNode;
   accent?: boolean | "you" | "partner" | "flame";
+  /** No inner padding, for cards with full-bleed content such as a hero header. */
+  flush?: boolean;
 }) {
   const strip =
     accent === "you" ? "bg-you-gradient" : accent === "partner" ? "bg-partner-gradient" : accent === "flame" ? "bg-flame-gradient" : accent ? "bg-accent-gradient" : null;
   return (
     <section
       className={cx(
-        "relative overflow-hidden rounded-3xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgb(16_24_40/0.04),0_8px_24px_-12px_rgb(16_24_40/0.12)]",
+        "relative overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_1px_2px_rgb(16_24_40/0.04),0_8px_24px_-12px_rgb(16_24_40/0.12)]",
+        !flush && !/(^|\s)p-\d/.test(className ?? "") && "p-5", // a padding class passed in wins
         className,
       )}
     >

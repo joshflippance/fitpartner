@@ -3,9 +3,9 @@ import guides from "./exercise-guides.json";
 import { guideFor, howToVideoUrl } from "./exercise-guides";
 
 describe("exercise guides", () => {
-  it("covers all 42 starter exercises with two photos and steps", () => {
+  it("covers the 42 strength and 24 of 27 cardio, warm-up and stretch exercises with two photos and steps", () => {
     const all = Object.values(guides);
-    expect(all).toHaveLength(42);
+    expect(all).toHaveLength(66);
     for (const g of all) {
       expect(g.images).toHaveLength(2);
       expect(g.steps.length).toBeGreaterThan(0);

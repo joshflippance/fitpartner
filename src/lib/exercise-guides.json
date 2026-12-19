@@ -408,7 +408,7 @@
     "steps": [
       "Position yourself into a staggered stance with the rear foot elevated and front foot forward.",
       "Hold a dumbbell in each hand, letting them hang at the sides. This will be your starting position.",
-      "Begin by descending, flexing your knee and hip to lower your body down. Maintain good posture througout the movement. Keep the front knee in line with the foot as you perform the exercise.",
+      "Begin by descending, flexing your knee and hip to lower your body down. Maintain good posture throughout the movement. Keep the front knee in line with the foot as you perform the exercise.",
       "At the bottom of the movement, drive through the heel to extend the knee and hip to return to the starting position."
     ],
     "source": "Split_Squat_with_Dumbbells"
@@ -613,5 +613,308 @@
       "Keep your back flat and your core braced the whole time. To stop, let the bell swing back and set it down in front of you."
     ],
     "source": "One-Arm_Kettlebell_Swings"
+  },
+  "Treadmill": {
+    "slug": "treadmill",
+    "images": [
+      "/exercises/treadmill-0.webp",
+      "/exercises/treadmill-1.webp"
+    ],
+    "steps": [
+      "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+      "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than jogging outside. A 150 lb person will burn almost 250 calories jogging for 30 minutes, compared to more than 450 calories running. Maintain proper posture as you jog, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+    ],
+    "source": "Jogging_Treadmill"
+  },
+  "Stationary Bike": {
+    "slug": "stationary-bike",
+    "images": [
+      "/exercises/stationary-bike-0.webp",
+      "/exercises/stationary-bike-1.webp"
+    ],
+    "steps": [
+      "To begin, seat yourself on the bike and adjust the seat to your height.",
+      "Select the desired option from the menu. You may have to start pedaling to turn it on. You can use the manual setting, or you can select a program to use. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. The level of resistance can be changed throughout the workout. The handles can be used to monitor your heart rate to help you stay at an appropriate intensity."
+    ],
+    "source": "Bicycling_Stationary"
+  },
+  "Rowing Machine": {
+    "slug": "rowing-machine",
+    "images": [
+      "/exercises/rowing-machine-0.webp",
+      "/exercises/rowing-machine-1.webp"
+    ],
+    "steps": [
+      "To begin, seat yourself on the rower. Make sure that your heels are resting comfortably against the base of the foot pedals and that the straps are secured. Select the program that you wish to use, if applicable. Sit up straight and bend forward at the hips.",
+      "There are three phases of movement when using a rower. The first phase is when you come forward on the rower. Your knees are bent and against your chest. Your upper body is leaning slightly forward while still maintaining good posture. Next, push against the foot pedals and extend your legs while bringing your hands to your upper abdominal area, squeezing your shoulders back as you do so. To avoid straining your back, use primarily your leg and hip muscles.",
+      "The recovery phase simply involves straightening your arms, bending the knees, and bringing your body forward again as you transition back into the first phase."
+    ],
+    "source": "Rowing_Stationary"
+  },
+  "Elliptical": {
+    "slug": "elliptical",
+    "images": [
+      "/exercises/elliptical-0.webp",
+      "/exercises/elliptical-1.webp"
+    ],
+    "steps": [
+      "To begin, step onto the elliptical and select the desired option from the menu. Most ellipticals have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+      "The handles can be used to monitor your heart rate to help you stay at an appropriate intensity."
+    ],
+    "source": "Elliptical_Trainer"
+  },
+  "Jump Rope": {
+    "slug": "jump-rope",
+    "images": [
+      "/exercises/jump-rope-0.webp",
+      "/exercises/jump-rope-1.webp"
+    ],
+    "steps": [
+      "Hold an end of the rope in each hand. Position the rope behind you on the ground. Raise your arms up and turn the rope over your head bringing it down in front of you. When it reaches the ground, jump over it. Find a good turning pace that can be maintained. Different speeds and techniques can be used to introduce variation.",
+      "Rope jumping is exciting, challenges your coordination, and requires a lot of energy. A 150 lb person will burn about 350 calories jumping rope for 30 minutes, compared to over 450 calories running."
+    ],
+    "source": "Rope_Jumping"
+  },
+  "Brisk Walk or Jog": {
+    "slug": "brisk-walk-or-jog",
+    "images": [
+      "/exercises/brisk-walk-or-jog-0.webp",
+      "/exercises/brisk-walk-or-jog-1.webp"
+    ],
+    "steps": [
+      "Running or hiking on trails will get the blood pumping and heart beating almost immediately. Make sure you have good shoes. While you use the muscles in your calves and buttocks to pull yourself up a hill, the knees, joints and ankles absorb the bulk of the pounding coming back down. Take smaller steps as you walk downhill, keep your knees bent to reduce the impact and slow down to avoid falling.",
+      "A 150 lb person can burn over 200 calories for 30 minutes walking uphill, compared to 175 on a flat surface. If running the trail, a 150 lb person can burn well over 500 calories in 30 minutes."
+    ],
+    "source": "Trail_Running_Walking"
+  },
+  "Jumping Jacks": {
+    "slug": "jumping-jacks",
+    "images": [
+      "/exercises/jumping-jacks-0.webp",
+      "/exercises/jumping-jacks-1.webp"
+    ],
+    "steps": [
+      "Stand tall with your feet together and arms at your sides.",
+      "Jump your feet out wider than your shoulders while raising your arms overhead.",
+      "Jump back to the start, landing softly on the balls of your feet.",
+      "Keep a steady, rhythmic pace for the whole interval."
+    ],
+    "source": "Star_Jump"
+  },
+  "Arm Circles": {
+    "slug": "arm-circles",
+    "images": [
+      "/exercises/arm-circles-0.webp",
+      "/exercises/arm-circles-1.webp"
+    ],
+    "steps": [
+      "Stand up and extend your arms straight out by the sides. The arms should be parallel to the floor and perpendicular (90-degree angle) to your torso. This will be your starting position.",
+      "Slowly start to make circles of about 1 foot in diameter with each outstretched arm. Breathe normally as you perform the movement.",
+      "Continue the circular motion of the outstretched arms for about ten seconds. Then reverse the movement, going the opposite direction."
+    ],
+    "source": "Arm_Circles"
+  },
+  "Band Pull-Apart": {
+    "slug": "band-pull-apart",
+    "images": [
+      "/exercises/band-pull-apart-0.webp",
+      "/exercises/band-pull-apart-1.webp"
+    ],
+    "steps": [
+      "Begin with your arms extended straight out in front of you, holding the band with both hands.",
+      "Initiate the movement by performing a reverse fly motion, moving your hands out laterally to your sides.",
+      "Keep your elbows extended as you perform the movement, bringing the band to your chest. Ensure that you keep your shoulders back during the exercise.",
+      "Pause as you complete the movement, returning to the starting position under control."
+    ],
+    "source": "Band_Pull_Apart"
+  },
+  "Leg Swings": {
+    "slug": "leg-swings",
+    "images": [
+      "/exercises/leg-swings-0.webp",
+      "/exercises/leg-swings-1.webp"
+    ],
+    "steps": [
+      "Stand next to a chair or other support, holding on with one hand.",
+      "Swing your leg forward, keeping the leg straight. Continue with a downward swing, bringing the leg as far back as your flexibility allows. Repeat 5-10 times, and then switch legs."
+    ],
+    "source": "Front_Leg_Raises"
+  },
+  "Hip Circles": {
+    "slug": "hip-circles",
+    "images": [
+      "/exercises/hip-circles-0.webp",
+      "/exercises/hip-circles-1.webp"
+    ],
+    "steps": [
+      "Begin standing on one leg, holding to a vertical support.",
+      "Raise the unsupported knee to 90 degrees. This will be your starting position.",
+      "Open the hip as far as possible, attempting to make a big circle with your knee.",
+      "Perform this movement slowly for a number of repetitions, and repeat on the other side."
+    ],
+    "source": "Standing_Hip_Circles"
+  },
+  "Cat-Cow": {
+    "slug": "cat-cow",
+    "images": [
+      "/exercises/cat-cow-0.webp",
+      "/exercises/cat-cow-1.webp"
+    ],
+    "steps": [
+      "Position yourself on the floor on your hands and knees.",
+      "Pull your belly in and round your spine, lower back, shoulders, and neck, letting your head drop.",
+      "Hold for 15 seconds."
+    ],
+    "source": "Cat_Stretch"
+  },
+  "World's Greatest Stretch": {
+    "slug": "world-s-greatest-stretch",
+    "images": [
+      "/exercises/world-s-greatest-stretch-0.webp",
+      "/exercises/world-s-greatest-stretch-1.webp"
+    ],
+    "steps": [
+      "This is a three-part stretch. Begin by lunging forward, with your front foot flat on the ground and on the toes of your back foot. With your knees bent, squat down until your knee is almost touching the ground. Keep your torso erect, and hold this position for 10-20 seconds.",
+      "Now, place the arm on the same side as your front leg on the ground, with the elbow next to the foot. Your other hand should be placed on the ground, parallel to your lead leg, to help support you during this portion of the stretch.",
+      "After 10-20 seconds, place your hands on either side of your front foot. Raise the toes of the front foot off of the ground, and straighten your leg. You may need to reposition your rear leg to do so. Hold for 10-20 seconds, and then repeat the entire sequence for the other side."
+    ],
+    "source": "Worlds_Greatest_Stretch"
+  },
+  "Bodyweight Squat": {
+    "slug": "bodyweight-squat",
+    "images": [
+      "/exercises/bodyweight-squat-0.webp",
+      "/exercises/bodyweight-squat-1.webp"
+    ],
+    "steps": [
+      "Stand with your feet shoulder width apart. You can place your hands behind your head. This will be your starting position.",
+      "Begin the movement by flexing your knees and hips, sitting back with your hips.",
+      "Continue down to full depth if you are able,and quickly reverse the motion until you return to the starting position. As you squat, keep your head and chest up and push your knees out."
+    ],
+    "source": "Bodyweight_Squat"
+  },
+  "Inchworm": {
+    "slug": "inchworm",
+    "images": [
+      "/exercises/inchworm-0.webp",
+      "/exercises/inchworm-1.webp"
+    ],
+    "steps": [
+      "Stand with your feet close together. Keeping your legs straight, stretch down and put your hands on the floor directly in front of you. This will be your starting position.",
+      "Begin by walking your hands forward slowly, alternating your left and your right. As you do so, bend only at the hip, keeping your legs straight.",
+      "Keep going until your body is parallel to the ground in a pushup position.",
+      "Now, keep your hands in place and slowly take short steps with your feet, moving only a few inches at a time.",
+      "Continue walking until your feet are by hour hands, keeping your legs straight as you do so."
+    ],
+    "source": "Inchworm"
+  },
+  "Cross-body Shoulder Stretch": {
+    "slug": "cross-body-shoulder-stretch",
+    "images": [
+      "/exercises/cross-body-shoulder-stretch-0.webp",
+      "/exercises/cross-body-shoulder-stretch-1.webp"
+    ],
+    "steps": [
+      "Reach your left arm across your body and hold it straight."
+    ],
+    "source": "Shoulder_Stretch"
+  },
+  "Overhead Triceps Stretch": {
+    "slug": "overhead-triceps-stretch",
+    "images": [
+      "/exercises/overhead-triceps-stretch-0.webp",
+      "/exercises/overhead-triceps-stretch-1.webp"
+    ],
+    "steps": [
+      "Reach your hand behind your head, grasp your elbow and gently pull. Hold for 10 to 20 seconds, then switch sides."
+    ],
+    "source": "Triceps_Stretch"
+  },
+  "Lat Stretch": {
+    "slug": "lat-stretch",
+    "images": [
+      "/exercises/lat-stretch-0.webp",
+      "/exercises/lat-stretch-1.webp"
+    ],
+    "steps": [
+      "From a standing position, place a bent arm against a wall or doorway.",
+      "Slowly lean toward your arm until you feel a stretch in your lats."
+    ],
+    "source": "One_Arm_Against_Wall"
+  },
+  "Child's Pose": {
+    "slug": "child-s-pose",
+    "images": [
+      "/exercises/child-s-pose-0.webp",
+      "/exercises/child-s-pose-1.webp"
+    ],
+    "steps": [
+      "Get on your hands and knees, walk your hands in front of you.",
+      "Lower your buttocks down to sit on your heels. Let your arms drag along the floor as you sit back to stretch your entire spine.",
+      "Once you settle onto your heels, bring your hands next to your feet and relax. \"breathe\" into your back. Rest your forehead on the floor. Avoid this position if you have knee problems."
+    ],
+    "source": "Childs_Pose"
+  },
+  "Seated Hamstring Stretch": {
+    "slug": "seated-hamstring-stretch",
+    "images": [
+      "/exercises/seated-hamstring-stretch-0.webp",
+      "/exercises/seated-hamstring-stretch-1.webp"
+    ],
+    "steps": [
+      "Sit on a mat with your right leg extended in front of you and your left leg bent with your foot against your right inner thigh.",
+      "Lean forward from your hips and reach for your ankle until you feel a stretch in your hamstring. Hold for 15 seconds, then repeat for your other side."
+    ],
+    "source": "Seated_Floor_Hamstring_Stretch"
+  },
+  "Kneeling Hip Flexor Stretch": {
+    "slug": "kneeling-hip-flexor-stretch",
+    "images": [
+      "/exercises/kneeling-hip-flexor-stretch-0.webp",
+      "/exercises/kneeling-hip-flexor-stretch-1.webp"
+    ],
+    "steps": [
+      "Kneel on a mat and bring your right knee up so the bottom of your foot is on the floor and extend your left leg out behind you so the top of your foot is on the floor.",
+      "Shift your weight forward until you feel a stretch in your hip. Hold for 15 seconds, then repeat for your other side."
+    ],
+    "source": "Kneeling_Hip_Flexor"
+  },
+  "Figure-4 Glute Stretch": {
+    "slug": "figure-4-glute-stretch",
+    "images": [
+      "/exercises/figure-4-glute-stretch-0.webp",
+      "/exercises/figure-4-glute-stretch-1.webp"
+    ],
+    "steps": [
+      "From a lying position, bend your knees and keep your feet on the floor.",
+      "Place your ankle of one foot on your opposite knee.",
+      "Grasp the thigh or knee of the bottom leg and pull both of your legs into the chest. Relax your neck and shoulders. Hold for 10-20 seconds and then switch sides."
+    ],
+    "source": "Ankle_On_The_Knee"
+  },
+  "Wall Calf Stretch": {
+    "slug": "wall-calf-stretch",
+    "images": [
+      "/exercises/wall-calf-stretch-0.webp",
+      "/exercises/wall-calf-stretch-1.webp"
+    ],
+    "steps": [
+      "Stand facing a wall from several feet away. Stagger your stance, placing one foot forward.",
+      "Lean forward and rest your hands on the wall, keeping your heel, hip and head in a straight line.",
+      "Attempt to keep your heel on the ground. Hold for 10-20 seconds and then switch sides."
+    ],
+    "source": "Calf_Stretch_Hands_Against_Wall"
+  },
+  "Biceps Wall Stretch": {
+    "slug": "biceps-wall-stretch",
+    "images": [
+      "/exercises/biceps-wall-stretch-0.webp",
+      "/exercises/biceps-wall-stretch-1.webp"
+    ],
+    "steps": [
+      "Clasp your hands behind your back with your palms together, straighten arms and then rotate them so your palms face downward.",
+      "Raise your arms up and hold until you feel a stretch in your biceps."
+    ],
+    "source": "Standing_Biceps_Stretch"
   }
 }

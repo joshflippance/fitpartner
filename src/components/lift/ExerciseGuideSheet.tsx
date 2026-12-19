@@ -2,15 +2,7 @@
 
 import { guideFor, howToVideoUrl } from "@/lib/exercise-guides";
 
-/** Small start-position photo for list rows; renders nothing when the exercise has no guide. */
-export function ExerciseThumb({ name }: { name: string }) {
-  const g = guideFor(name);
-  if (!g) return <span className="size-11 shrink-0 rounded-xl bg-surface-2" aria-hidden />;
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={g.images[0]} alt="" loading="lazy" className="size-11 shrink-0 rounded-xl bg-surface-2 object-cover" />
-  );
-}
+export { ExerciseThumb } from "./visuals";
 
 /** How-to sheet: start and end photos, steps, and a YouTube search. */
 export function ExerciseGuideSheet({ name, onClose }: { name: string; onClose: () => void }) {

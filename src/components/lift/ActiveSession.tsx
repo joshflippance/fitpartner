@@ -12,6 +12,7 @@ import { fromKg, toKg } from "@/lib/units";
 import type { Exercise, Location, RoutineExercise, WeightUnit, WorkoutBlock, WorkoutLog, WorkoutSet } from "@/lib/types";
 import { Button, Card } from "../ui";
 import { ExerciseGuideSheet } from "./ExerciseGuideSheet";
+import { ExerciseThumb, SECTION } from "./visuals";
 import { ExercisePicker } from "./ExercisePicker";
 import { RestTimer } from "./RestTimer";
 
@@ -265,12 +266,17 @@ export function ActiveSession({ workoutId, userId }: { workoutId: string; userId
 
         return (
           <Card key={exerciseId} className="p-4">
-            <div className="mb-1 flex items-baseline justify-between gap-3">
-              <h2 className="truncate font-medium">{ex.name}</h2>
-              <span className="flex shrink-0 items-baseline gap-3 text-xs text-muted">
-                {muscleLabel(ex.muscle_group)}
-                <button onClick={() => setGuide(ex.name)} className="font-medium text-you" aria-label={`How to do ${ex.name}`}>How to</button>
-              </span>
+            <div className="mb-2 flex items-center gap-3">
+              <button onClick={() => setGuide(ex.name)} aria-label={`How to do ${ex.name}`} className="shrink-0">
+                <ExerciseThumb name={ex.name} kind={ex.kind} size="lg" />
+              </button>
+              <div className="min-w-0 flex-1">
+                <h2 className="truncate text-lg font-bold">{ex.name}</h2>
+                <span className="flex items-center gap-2 text-xs text-muted">
+                  <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-700">{muscleLabel(ex.muscle_group)}</span>
+                  <button onClick={() => setGuide(ex.name)} className="font-semibold text-you">How to</button>
+                </span>
+              </div>
             </div>
             <SuggestionLine s={suggestion} unit={unit} target={target} bodyweight={ex.equipment.length === 0} />
             {prev.length > 0 && (
@@ -517,22 +523,28 @@ function TimedSection({
   const isDone = (i: PlanTimedItem) => blocks.some((b) => b.exercise_id === i.exercise_id && b.section === section);
   const doneCount = items.filter(isDone).length;
   const label = (s: number) => (s >= 90 ? `${Math.round(s / 60)} min` : `${s} s`);
+  const look = SECTION[section];
   return (
-    <Card className="p-4">
-      <div className="mb-1 flex items-baseline justify-between gap-3">
-        <h2 className="font-medium">{title}</h2>
-        <span className="text-xs text-muted">
-          {doneCount} of {items.length} · {hint}
+    <section className={`rounded-3xl ${look.tint} p-3`}>
+      <header className="mb-2 flex items-center gap-2.5 px-1">
+        <span className={`flex size-8 items-center justify-center rounded-xl ${look.tile} p-1.5 text-white shadow-sm`}>{look.icon}</span>
+        <span>
+          <span className={`block text-sm font-bold uppercase tracking-wide ${look.ink}`}>{title}</span>
+          <span className="block text-xs text-muted">{hint}</span>
         </span>
-      </div>
-      <ul className="divide-y divide-line">
+        <span className={`ml-auto rounded-full bg-white px-2.5 py-1 text-xs font-bold tabular-nums ${look.ink}`}>
+          {doneCount}/{items.length}
+        </span>
+      </header>
+      <ul className="space-y-1.5">
         {items.map((i) => {
           const ex = byId.get(i.exercise_id);
           const done = isDone(i);
           return (
-            <li key={i.exercise_id} className="flex items-center justify-between gap-3 py-2">
-              <button onClick={() => ex && onGuide(ex.name)} className={`min-w-0 truncate text-left text-sm ${done ? "text-muted line-through" : ""}`}>
-                {ex?.name ?? "Exercise"}
+            <li key={i.exercise_id} className={`flex items-center justify-between gap-3 rounded-2xl bg-white p-2 pr-2.5 shadow-[0_1px_2px_rgb(16_24_40/0.06)] ${done ? "opacity-70" : ""}`}>
+              <button onClick={() => ex && onGuide(ex.name)} className="flex min-w-0 items-center gap-3 text-left">
+                <ExerciseThumb name={ex?.name ?? ""} kind={ex?.kind} />
+                <span className={`line-clamp-2 min-w-0 text-[15px] font-semibold leading-snug ${done ? "text-muted line-through" : ""}`}>{ex?.name ?? "Exercise"}</span>
               </button>
               <span className="flex shrink-0 items-center gap-2">
                 <span className="text-xs text-muted tabular-nums">{label(i.seconds)}</span>
@@ -554,6 +566,6 @@ function TimedSection({
           );
         })}
       </ul>
-    </Card>
+    </section>
   );
 }

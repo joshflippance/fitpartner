@@ -63,7 +63,7 @@ export function ExerciseList({
         {filtered.map((e) => (
           <li key={e.id} className="flex items-center justify-between gap-3 py-2.5">
             <button onClick={() => setGuide(e.name)} className="flex min-w-0 items-center gap-3 text-left" aria-label={`How to do ${e.name}`}>
-              <ExerciseThumb name={e.name} />
+              <ExerciseThumb name={e.name} kind={e.kind} />
               <span className="min-w-0">
                 <span className="block truncate text-sm">
                   {e.name}

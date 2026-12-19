@@ -60,10 +60,42 @@ MATCHES = {
     "Hanging Leg Raise": "Hanging_Leg_Raise",
     "Cable Crunch": "Cable_Crunch",
     "Kettlebell Swing": "One-Arm_Kettlebell_Swings",
+    # Cardio, warm-up and stretches (planner migration). Cobra, Standing Quad and Chest Doorway stretches have no
+    # matching photos and stay photo-less (icon plus video link).
+    "Treadmill": "Jogging_Treadmill",
+    "Stationary Bike": "Bicycling_Stationary",
+    "Rowing Machine": "Rowing_Stationary",
+    "Elliptical": "Elliptical_Trainer",
+    "Jump Rope": "Rope_Jumping",
+    "Brisk Walk or Jog": "Trail_Running_Walking",
+    "Jumping Jacks": "Star_Jump",  # the Jumping_Jacks entry has no photos
+    "Arm Circles": "Arm_Circles",
+    "Band Pull-Apart": "Band_Pull_Apart",
+    "Leg Swings": "Front_Leg_Raises",
+    "Hip Circles": "Standing_Hip_Circles",
+    "Cat-Cow": "Cat_Stretch",
+    "World's Greatest Stretch": "Worlds_Greatest_Stretch",
+    "Bodyweight Squat": "Bodyweight_Squat",
+    "Inchworm": "Inchworm",
+    "Cross-body Shoulder Stretch": "Shoulder_Stretch",
+    "Overhead Triceps Stretch": "Triceps_Stretch",
+    "Lat Stretch": "One_Arm_Against_Wall",
+    "Child's Pose": "Childs_Pose",
+    "Seated Hamstring Stretch": "Seated_Floor_Hamstring_Stretch",
+    "Kneeling Hip Flexor Stretch": "Kneeling_Hip_Flexor",
+    "Figure-4 Glute Stretch": "Ankle_On_The_Knee",
+    "Wall Calf Stretch": "Calf_Stretch_Hands_Against_Wall",
+    "Biceps Wall Stretch": "Standing_Biceps_Stretch",
 }
 
 # Steps written for FitPartner where the source has none.
 STEP_OVERRIDES = {
+    "Jumping Jacks": [
+        "Stand tall with your feet together and arms at your sides.",
+        "Jump your feet out wider than your shoulders while raising your arms overhead.",
+        "Jump back to the start, landing softly on the balls of your feet.",
+        "Keep a steady, rhythmic pace for the whole interval.",
+    ],
     "Kettlebell Swing": [
         "Stand with feet a little wider than your hips, the kettlebell on the floor just in front of you.",
         "Hinge at the hips with a flat back, grip the handle with both hands and hike the bell back between your legs.",

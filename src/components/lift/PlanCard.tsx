@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { DAY_LABEL, SESSION_MINUTES, SPLITS, buildPlan, estimateMinutes, nextDay, type DayType, type Plan } from "@/lib/planner";
+import { DAY_LABEL, SESSION_MINUTES, SPLITS, buildPlan, estimateMinutes, nextDay, planExerciseIds, type DayType, type Plan } from "@/lib/planner";
 import { streakRisk, workoutsThisWeek } from "@/lib/plan-context";
 import type { Exercise, Location, Profile, TrainingProgram } from "@/lib/types";
 import { Button, Card } from "../ui";
 import { Chip } from "./LiftHome";
 import { ExerciseGuideSheet } from "./ExerciseGuideSheet";
+import { muscleLabel } from "@/lib/lifting";
+import { kindOf } from "@/lib/planner";
+import { ClockIcon, DAY_GRADIENT, ExerciseThumb, PlayIcon, SECTION, WeekRing, type SectionKey } from "./visuals";
 
 type Program = Omit<TrainingProgram, "user_id" | "household_id" | "updated_at">;
 
@@ -65,7 +68,9 @@ export function PlanCard({
   // An AI plan only stands while its inputs are unchanged.
   const plan = aiPlan && aiPlan.key === key ? aiPlan.plan : rulesPlan;
   const byId = useMemo(() => new Map(library.map((e) => [e.id, e])), [library]);
-  const nameOf = (id: string) => byId.get(id)?.name ?? "Exercise";
+  const heroLifts = plan.strength.map((i) => byId.get(i.exercise_id)).filter((e): e is Exercise => Boolean(e));
+  const heroMuscles = [...new Set(heroLifts.map((e) => e.muscle_group))].slice(0, 5);
+  const heroPhotos = (heroLifts.length ? heroLifts : planExerciseIds(plan).map((id) => byId.get(id)).filter((e): e is Exercise => Boolean(e))).slice(0, 4);
 
   const myDone = workoutsThisWeek(context.week.filter((w) => w.user_id === userId), context.today);
   const partnerDone = partner ? workoutsThisWeek(context.week.filter((w) => w.user_id === partner.id), context.today) : 0;
@@ -125,23 +130,64 @@ export function PlanCard({
         </Card>
       )}
 
-      <Card>
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-sm text-muted">{day || minutes || joint ? "Today's session" : "Next up"}</p>
-            <h2 className="mt-0.5 text-xl font-semibold tracking-tight">
-              {title} <span className="font-normal text-muted">· {plan.minutes} min</span>
-            </h2>
-            <p className="mt-0.5 text-xs text-muted">
-              {SPLITS.find((s) => s.id === program.split)!.label} · {myDone} of {context.myTarget} this week
-            </p>
+      <Card accent={false} flush>
+        <div className={`relative overflow-hidden bg-gradient-to-br ${DAY_GRADIENT[plan.day]} px-5 pb-5 pt-5 text-white`}>
+          <span aria-hidden className="pointer-events-none absolute -right-10 -top-12 size-44 rounded-full bg-white/10" />
+          <span aria-hidden className="pointer-events-none absolute -bottom-16 right-16 size-36 rounded-full bg-white/10" />
+          <div className="relative flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-widest text-white/85">{day || minutes || joint ? "Today's session" : "Next up"}</p>
+              <h2 className="mt-1 text-3xl font-bold leading-tight tracking-tight">{title}</h2>
+              <p className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-white/90">
+                <span className="size-4">
+                  <ClockIcon />
+                </span>
+                {plan.minutes} min · about {estimateMinutes(plan)} planned
+              </p>
+            </div>
+            <WeekRing done={myDone} target={context.myTarget} />
           </div>
-          <Link href="/lift/program" className="shrink-0 text-sm text-muted underline-offset-4 hover:underline">
+
+          {heroMuscles.length > 0 && (
+            <div className="relative mt-3 flex flex-wrap gap-1.5">
+              {heroMuscles.map((m) => (
+                <span key={m} className="rounded-full bg-white/20 px-2.5 py-1 text-xs font-semibold backdrop-blur-sm">
+                  {muscleLabel(m)}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <div className="relative mt-4 flex items-center justify-between gap-3">
+            <div className="flex -space-x-3" aria-hidden>
+              {heroPhotos.map((e) => (
+                <span key={e.id} className="rounded-xl ring-2 ring-white/80">
+                  <ExerciseThumb name={e.name} kind={e.kind} />
+                </span>
+              ))}
+            </div>
+            <button
+              disabled={disabled}
+              onClick={() => onStart(plan, title)}
+              className="flex h-12 items-center gap-2 rounded-2xl bg-white px-5 font-bold text-slate-900 shadow-lg transition active:scale-[0.97] disabled:opacity-60"
+            >
+              <span className="size-4">
+                <PlayIcon />
+              </span>
+              Start
+            </button>
+          </div>
+        </div>
+
+        <div className="p-5 pt-4">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs text-muted">{SPLITS.find((s) => s.id === program.split)!.label} program</p>
+          <Link href="/lift/program" className="shrink-0 text-sm font-medium text-muted underline-offset-4 hover:underline">
             Program
           </Link>
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-2 flex flex-wrap gap-2">
           <button onClick={() => setChanging(!changing)} className="rounded-full border border-line px-3 py-1.5 text-sm">
             {changing ? "Done" : "Change type or length"}
           </button>
@@ -198,7 +244,7 @@ export function PlanCard({
           </p>
         )}
 
-        <PlanPreview plan={plan} nameOf={nameOf} onGuide={setGuide} />
+        <PlanPreview plan={plan} byId={byId} onGuide={setGuide} />
 
         {plan.note && (
           <p className="mt-3 rounded-2xl bg-surface-2 px-3 py-2 text-sm">
@@ -282,49 +328,62 @@ export function PlanCard({
             )}
           </div>
         )}
+        </div>
       </Card>
       {guide && <ExerciseGuideSheet name={guide} onClose={() => setGuide(null)} />}
     </div>
   );
 }
 
-export function PlanPreview({ plan, nameOf, onGuide }: { plan: Plan; nameOf: (id: string) => string; onGuide?: (name: string) => void }) {
-  const mins = (s: number) => (s >= 90 ? `${Math.round(s / 60)} min` : `${s} s`);
+export function PlanPreview({ plan, byId, onGuide }: { plan: Plan; byId: Map<string, Exercise>; onGuide?: (name: string) => void }) {
+  const mins = (sec: number) => (sec >= 90 ? `${Math.round(sec / 60)} min` : `${sec} s`);
   const total = (items: { seconds: number }[]) => Math.round(items.reduce((t, i) => t + i.seconds, 0) / 60);
-  const row = (id: string, detail: string, reason?: string) => (
-    <li key={id} className="flex items-baseline justify-between gap-3 py-1.5 text-sm">
-      <button onClick={() => onGuide?.(nameOf(id))} className="min-w-0 truncate text-left hover:text-you">
-        {nameOf(id)}
-        {reason && <span className="block truncate text-xs text-muted">{reason}</span>}
-      </button>
-      <span className="shrink-0 text-xs text-muted tabular-nums">{detail}</span>
-    </li>
-  );
-  const section = (label: string, extra: string, children: React.ReactNode) => (
-    <div>
-      <p className="mt-3 text-xs font-medium uppercase tracking-wide text-muted">
-        {label} <span className="font-normal normal-case tracking-normal">{extra}</span>
-      </p>
-      <ul className="divide-y divide-line">{children}</ul>
-    </div>
+  const reps = (a: number, b: number) => (a === b ? `${a}` : `${a} to ${b}`);
+  const row = (key: SectionKey, id: string, detail: string, reason?: string) => {
+    const e = byId.get(id);
+    const name = e?.name ?? "Exercise";
+    return (
+      <li key={`${key}-${id}`}>
+        <button
+          onClick={() => onGuide?.(name)}
+          className="flex w-full items-center gap-3 rounded-2xl bg-white p-2 pr-3 text-left shadow-[0_1px_2px_rgb(16_24_40/0.06)] transition active:scale-[0.99]"
+          aria-label={`How to do ${name}`}
+        >
+          <ExerciseThumb name={name} kind={e ? kindOf(e) : undefined} />
+          <span className="min-w-0 flex-1">
+            <span className="line-clamp-2 block text-[15px] font-semibold leading-snug">{name}</span>
+            <span className="block truncate text-xs text-muted">{reason ?? (e && key === "strength" ? muscleLabel(e.muscle_group) : "Tap for how to")}</span>
+          </span>
+          <span className={`shrink-0 whitespace-nowrap rounded-full bg-white px-2 py-1 text-[11px] font-bold tabular-nums ring-1 ${SECTION[key].ring} ${SECTION[key].ink}`}>{detail}</span>
+        </button>
+      </li>
+    );
+  };
+  const section = (key: SectionKey, meta: string, children: React.ReactNode, label = SECTION[key].label) => (
+    <section className={`mt-3 rounded-3xl ${SECTION[key].tint} p-3`}>
+      <header className="mb-2 flex items-center gap-2.5 px-1">
+        <span className={`flex size-8 items-center justify-center rounded-xl ${SECTION[key].tile} p-1.5 text-white shadow-sm`}>{SECTION[key].icon}</span>
+        <span className={`text-sm font-bold uppercase tracking-wide ${SECTION[key].ink}`}>{label}</span>
+        <span className="ml-auto text-xs font-medium text-muted">{meta}</span>
+      </header>
+      <ul className="space-y-1.5">{children}</ul>
+    </section>
   );
   return (
     <div className="mt-1">
-      {plan.warmup.length > 0 && section("Warm-up", `· ${total(plan.warmup)} min`, plan.warmup.map((i) => row(i.exercise_id, mins(i.seconds), i.reason)))}
+      {plan.warmup.length > 0 && section("warmup", `${total(plan.warmup)} min`, plan.warmup.map((i) => row("warmup", i.exercise_id, mins(i.seconds), i.reason)))}
       {plan.strength.length > 0 &&
         section(
-          plan.circuit ? "Circuit" : "Lifting",
-          plan.circuit ? `· ${plan.circuit.rounds} rounds, ${plan.circuit.round_rest} s rest between rounds` : `· ${plan.strength.length} exercises`,
-          plan.strength.map((i) =>
-            row(i.exercise_id, plan.circuit ? `${i.rep_min} to ${i.rep_max}` : `${i.sets} × ${i.rep_min === i.rep_max ? i.rep_min : `${i.rep_min} to ${i.rep_max}`}`, i.reason),
-          ),
+          "strength",
+          plan.circuit ? `${plan.circuit.rounds} rounds · ${plan.circuit.round_rest} s between` : `${plan.strength.length} exercises`,
+          plan.strength.map((i) => row("strength", i.exercise_id, plan.circuit ? reps(i.rep_min, i.rep_max) : `${i.sets} × ${reps(i.rep_min, i.rep_max)}`, i.reason)),
+          plan.circuit ? "Circuit" : undefined,
         )}
-      {plan.cardio.length > 0 && section("Cardio", "", plan.cardio.map((i) => row(i.exercise_id, mins(i.seconds), i.reason)))}
-      {plan.stretch.length > 0 && section("Stretch", `· ${total(plan.stretch)} min, hold each`, plan.stretch.map((i) => row(i.exercise_id, mins(i.seconds), i.reason)))}
+      {plan.cardio.length > 0 && section("cardio", `${total(plan.cardio)} min`, plan.cardio.map((i) => row("cardio", i.exercise_id, mins(i.seconds), i.reason)))}
+      {plan.stretch.length > 0 && section("stretch", `${total(plan.stretch)} min · hold each`, plan.stretch.map((i) => row("stretch", i.exercise_id, mins(i.seconds), i.reason)))}
       {plan.strength.length + plan.cardio.length + plan.warmup.length === 0 && (
         <p className="mt-3 text-sm text-muted">Nothing fits this location. Add equipment to it, or pick Anywhere.</p>
       )}
-      <p className="mt-2 text-right text-xs text-muted">About {estimateMinutes(plan)} min</p>
     </div>
   );
 }

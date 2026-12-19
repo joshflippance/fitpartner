@@ -8,7 +8,7 @@ Read this first in every session. Update the **Status** section when you finish 
 
 Couples fitness PWA for Josh and his partner April: shared real-time dashboard of calories, protein, weight and workouts, with a weekly streak that counts only when both hit their targets. Built for the two of them first; public launch is undecided.
 
-## Status (last updated 2026-11-21)
+## Status (last updated 2026-12-19)
 
 - **Live:** https://fitpartner-eight.vercel.app (Vercel, auto-deploys from `main`)
 - **Database:** Supabase project `fitpartner` (ref `fggbfvukmfjtoolnhfuc`), Canada Central. Migrations 1 to 8 applied (6 in two parts: tables via MCP, `save_routine_exercises` pasted by Josh)
@@ -20,6 +20,7 @@ Couples fitness PWA for Josh and his partner April: shared real-time dashboard o
 - **Workout planner (Josh, 2026-11-06 to 08):** option C built all at once. Rules planner in `src/lib/planner.ts` (splits full body, upper/lower, PPL, PPL+UL, circuit, plus cardio and mobility sessions; 30/45/60/75 min; warm-up before, held stretches after, optional cardio finisher). Program with per-session override (`training_programs`, `/lift/program`). AI layer: Claude Sonnet 5.5 via `src/app/api/plan/route.ts`, opt-in per person, joint plans need both opted in, output validated against the library. Needs `ANTHROPIC_API_KEY` in Vercel (Josh to add); without it everything except the AI buttons works
 - **Exercise how-to (Josh, 2026-11-06):** option A. Start and end photos plus steps for the 42 starter exercises from Free Exercise DB (public domain) in `public/exercises/`, and a YouTube search link for every exercise. Regenerate with `scripts/import-exercise-guides.py`. Upgrade path if wanted later: ExerciseDB Starter GIFs (USD 199, licence forbids putting files in this public repo, so they would go in Supabase Storage)
 - **Look (Josh, 2026-11-21):** bright and light theme. Tokens in `src/app/globals.css`: bright fills (you green #16A34A to lime, partner coral to peach) with deeper ink shades for text; white cards with a colored top strip per tab (`AccentScope`); white-text buttons use a green to teal gradient for contrast; orange flame streak badge
+- **Lift visuals (Josh, 2026-12-19):** option A, visual refresh. Gradient hero per session type with week ring, muscle chips and photo stack; colour-coded sections (warm-up orange, lifting green, cardio rose, stretch violet) with a photo on every row; same in the running session. Shared pieces in `src/components/lift/visuals.tsx`. Photos now cover 66 of 69 starter exercises (Cobra, Standing Quad and Chest Doorway stretches have no matching photo and show an icon). Guided one-exercise-at-a-time session (option B) and GIFs (option C) were not chosen
 - **Saved meals (Josh's choices):** simple name, calories and protein per serving, logged with a portion multiplier; either partner edits or removes; removing archives the row
 - **Email confirmation:** off for the two-person launch; turn back on with custom SMTP before any beta (part of FP-11)
 
