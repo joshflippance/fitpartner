@@ -13,6 +13,8 @@ import type { Exercise, Location, RoutineExercise, WeightUnit, WorkoutBlock, Wor
 import { Button, Card } from "../ui";
 import { ExerciseGuideSheet } from "./ExerciseGuideSheet";
 import { ExerciseThumb, SECTION } from "./visuals";
+import { ProgressSegments, RestRing, StepMedia, TimedRing, stepSection, useSwipe } from "./Guided";
+import { buildSteps, firstOpenStep, isStepDone, stepKey, type Step } from "@/lib/session-steps";
 import { ExercisePicker } from "./ExercisePicker";
 import { RestTimer } from "./RestTimer";
 
@@ -53,6 +55,9 @@ export function ActiveSession({ workoutId, userId }: { workoutId: string; userId
   const [loading, setLoading] = useState(true);
   const [blocks, setBlocks] = useState<WorkoutBlock[]>([]);
   const [timer, setTimer] = useState<{ until: number; name: string } | null>(null);
+  // Guided view shows one step at a time (Josh's choice, 2026-12-19); the list view stays one tap away.
+  const [view, setView] = useState<"guided" | "list">("guided");
+  const [stepIndex, setStepIndex] = useState<number | null>(null);
 
   const reloadSets = useCallback(async () => {
     const { data } = await supabase.from("workout_sets").select("*").eq("workout_id", workoutId).order("created_at");
@@ -213,49 +218,7 @@ export function ActiveSession({ workoutId, userId }: { workoutId: string; userId
 
   const finished = Boolean(workout.finished_at);
 
-  return (
-    <div className="space-y-4 pb-16">
-      <header className="flex items-center justify-between gap-3 px-1">
-        <div className="min-w-0">
-          <Link href="/lift" className="text-sm text-muted">‹ Lift</Link>
-          <h1 className="truncate text-2xl font-semibold tracking-tight">{workout.name}</h1>
-          <p className="text-xs text-muted">
-            {location ? location.name : "Anywhere"}
-            {workout.started_at && !finished && <> · <Elapsed since={workout.started_at} /></>}
-            {finished && " · Finished"}
-          </p>
-        </div>
-      </header>
-
-      {error && <p className="rounded-2xl bg-danger/10 px-4 py-3 text-sm text-danger">{error}</p>}
-
-      {workout.plan?.note && <p className="rounded-2xl bg-surface px-4 py-3 text-sm text-muted">{workout.plan.note}</p>}
-      {workout.plan?.joint && (
-        <p className="px-1 text-xs text-muted">Joint session: same exercises, take turns. Your weights come from your own history.</p>
-      )}
-
-      {workout.plan && workout.plan.warmup.length > 0 && (
-        <TimedSection
-          title="Warm-up"
-          section="warmup"
-          hint="Easy pace, then moving stretches"
-          items={workout.plan.warmup}
-          blocks={blocks}
-          byId={byId}
-          finished={finished}
-          onToggle={(i, sec) => void toggleBlock(i, sec)}
-          onTimer={(i) => setTimer({ until: secondsFromNow(i.seconds), name: byId.get(i.exercise_id)?.name ?? "Timer" })}
-          onGuide={setGuide}
-        />
-      )}
-
-      {workout.plan?.circuit && (
-        <p className="rounded-2xl border border-you/40 px-4 py-3 text-sm">
-          Circuit: one set of each exercise in order, then rest {workout.plan.circuit.round_rest} s. {workout.plan.circuit.rounds} rounds.
-        </p>
-      )}
-
-      {order.map((exerciseId) => {
+  const renderLift = (exerciseId: string, guided = false) => {
         const ex = byId.get(exerciseId);
         if (!ex) return null;
         const target = targetFor(exerciseId);
@@ -265,7 +228,8 @@ export function ActiveSession({ workoutId, userId }: { workoutId: string; userId
         const rowCount = Math.max(target.sets, logged.length) + (extraRows[exerciseId] ?? 0);
 
         return (
-          <Card key={exerciseId} className="p-4">
+          <Card key={exerciseId} className={guided ? "border-0 bg-transparent p-0 shadow-none" : "p-4"} accent={!guided}>
+            {!guided && (
             <div className="mb-2 flex items-center gap-3">
               <button onClick={() => setGuide(ex.name)} aria-label={`How to do ${ex.name}`} className="shrink-0">
                 <ExerciseThumb name={ex.name} kind={ex.kind} size="lg" />
@@ -278,6 +242,7 @@ export function ActiveSession({ workoutId, userId }: { workoutId: string; userId
                 </span>
               </div>
             </div>
+            )}
             <SuggestionLine s={suggestion} unit={unit} target={target} bodyweight={ex.equipment.length === 0} />
             {prev.length > 0 && (
               <p className="mt-0.5 text-xs text-muted tabular-nums">
@@ -319,8 +284,8 @@ export function ActiveSession({ workoutId, userId }: { workoutId: string; userId
                     className="grid w-full grid-cols-[2rem_1fr_1fr_3rem] items-center gap-2 rounded-xl py-1.5 text-left tabular-nums"
                   >
                     <span className="text-sm text-muted">{n}</span>
-                    <span className="h-10 rounded-xl bg-you/10 px-3 leading-10">{fmt(fromKg(done.weight_kg, unit), unit)}</span>
-                    <span className="h-10 rounded-xl bg-you/10 px-3 leading-10">{done.reps}</span>
+                    <span className={`rounded-xl bg-you/10 px-3 ${guided ? "h-14 text-xl font-semibold leading-[3.5rem]" : "h-10 leading-10"}`}>{fmt(fromKg(done.weight_kg, unit), unit)}</span>
+                    <span className={`rounded-xl bg-you/10 px-3 ${guided ? "h-14 text-xl font-semibold leading-[3.5rem]" : "h-10 leading-10"}`}>{done.reps}</span>
                     <span className="flex size-10 items-center justify-center rounded-xl bg-you-gradient font-semibold text-black" aria-label="Logged">✓</span>
                   </button>
                 );
@@ -339,7 +304,7 @@ export function ActiveSession({ workoutId, userId }: { workoutId: string; userId
                     onChange={(e) => setDraft({ weight: e.target.value })}
                     disabled={finished}
                     aria-label={`Set ${n} weight`}
-                    className="h-10 w-full rounded-xl border border-line bg-surface-2 px-3 text-base tabular-nums text-text outline-none focus:border-you"
+                    className={`${guided ? "h-14 text-xl font-semibold" : "h-10 text-base"} w-full rounded-xl border border-line bg-surface-2 px-3 tabular-nums text-text outline-none focus:border-you`}
                   />
                   <input
                     type="number"
@@ -350,7 +315,7 @@ export function ActiveSession({ workoutId, userId }: { workoutId: string; userId
                     onChange={(e) => setDraft({ reps: e.target.value })}
                     disabled={finished}
                     aria-label={`Set ${n} reps`}
-                    className="h-10 w-full rounded-xl border border-line bg-surface-2 px-3 text-base tabular-nums text-text outline-none focus:border-you"
+                    className={`${guided ? "h-14 text-xl font-semibold" : "h-10 text-base"} w-full rounded-xl border border-line bg-surface-2 px-3 tabular-nums text-text outline-none focus:border-you`}
                   />
                   {isEditing ? (
                     <span className="flex gap-1">
@@ -385,7 +350,240 @@ export function ActiveSession({ workoutId, userId }: { workoutId: string; userId
             )}
           </Card>
         );
-      })}
+        };
+
+
+  const setsLogged = new Map<string, number>();
+  for (const x of sets) setsLogged.set(x.exercise_id, (setsLogged.get(x.exercise_id) ?? 0) + 1);
+  const steps = buildSteps(workout.plan, order);
+  const stepDone = (st: Step) => isStepDone(st, blocks, setsLogged, (id) => Math.max(1, targetFor(id).sets));
+  const doneFlags = steps.map(stepDone);
+  const current = Math.min(stepIndex ?? firstOpenStep(steps, stepDone), Math.max(0, steps.length - 1));
+  const go = (i: number) => {
+    setStepIndex(Math.max(0, Math.min(steps.length - 1, i)));
+    setRestUntil(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const finishControls = !finished && (
+    <>
+      {confirmFinish ? (
+        <Card className="space-y-3">
+          <p className="text-sm">
+            {logged === 0
+              ? "Nothing logged. This will discard the workout."
+              : `Finish with ${sets.length} ${sets.length === 1 ? "set" : "sets"}${blocks.length ? ` and ${blocks.length} timed ${blocks.length === 1 ? "item" : "items"}` : ""} logged? It counts toward today's streak.`}
+          </p>
+          <div className="grid grid-cols-2 gap-3">
+            <Button variant="ghost" onClick={() => setConfirmFinish(false)}>Keep going</Button>
+            <Button variant={logged === 0 ? "danger" : "primary"} disabled={busy} onClick={() => void finish()}>
+              {logged === 0 ? "Discard" : "Finish"}
+            </Button>
+          </div>
+        </Card>
+      ) : (
+        <Button className="w-full" onClick={() => setConfirmFinish(true)}>Finish workout</Button>
+      )}
+    </>
+  );
+
+  if (view === "guided" && steps.length > 0) {
+    const step = steps[current];
+    const section = stepSection(step);
+    const look = SECTION[section];
+    const exId = step.kind === "strength" ? step.exerciseId : step.item.exercise_id;
+    const ex = byId.get(exId);
+    const name = ex?.name ?? "Exercise";
+    const next = steps[current + 1];
+    const nextName = next ? byId.get(next.kind === "strength" ? next.exerciseId : next.item.exercise_id)?.name : null;
+    const isLast = current === steps.length - 1;
+    const allDone = doneFlags.every(Boolean);
+    const timedDone = step.kind === "timed" && doneFlags[current];
+    return (
+      <GuidedFrame onNext={() => !isLast && go(current + 1)} onPrev={() => current > 0 && go(current - 1)}>
+        <header className="flex items-start justify-between gap-3 px-1">
+          <div className="min-w-0">
+            <Link href="/lift" className="text-sm text-muted">‹ Lift</Link>
+            <h1 className="truncate text-xl font-bold tracking-tight">{workout.name}</h1>
+            <p className="text-xs text-muted">
+              {location ? location.name : "Anywhere"}
+              {workout.started_at && !finished && <> · <Elapsed since={workout.started_at} /></>}
+              {finished && " · Finished"}
+            </p>
+          </div>
+          <button onClick={() => setView("list")} className="mt-1 shrink-0 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold shadow-sm">
+            All exercises
+          </button>
+        </header>
+
+        <div className="px-1">
+          <ProgressSegments steps={steps} index={current} done={doneFlags} onJump={go} />
+          <p className="mt-1 flex justify-between text-xs font-medium text-muted">
+            <span>
+              Step {current + 1} of {steps.length}
+            </span>
+            <span>{doneFlags.filter(Boolean).length} done</span>
+          </p>
+        </div>
+
+        {error && <p className="rounded-2xl bg-danger/10 px-4 py-3 text-sm text-danger">{error}</p>}
+        {current === 0 && workout.plan?.note && <p className="rounded-2xl bg-surface px-4 py-3 text-sm text-muted">{workout.plan.note}</p>}
+
+        <section key={stepKey(step)} className="space-y-3 rounded-3xl border border-line bg-surface p-4 shadow-[0_8px_24px_-12px_rgb(16_24_40/0.18)]">
+          <div className="flex items-center gap-2">
+            <span className={`flex size-8 items-center justify-center rounded-xl ${look.tile} p-1.5 text-white`}>{look.icon}</span>
+            <span className={`text-sm font-bold uppercase tracking-wide ${look.ink}`}>
+              {step.kind === "strength" && workout.plan?.circuit ? "Circuit" : look.label}
+            </span>
+            {doneFlags[current] && <span className="ml-auto rounded-full bg-you-gradient px-2.5 py-1 text-xs font-bold text-black">✓ Done</span>}
+          </div>
+
+          <StepMedia name={name} kind={ex?.kind} onOpen={() => setGuide(name)} />
+
+          <div>
+            <h2 className="text-2xl font-bold leading-tight tracking-tight">{name}</h2>
+            <p className="mt-1 flex flex-wrap items-center gap-2 text-sm">
+              {ex && step.kind === "strength" && (
+                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-700">{muscleLabel(ex.muscle_group)}</span>
+              )}
+              {step.kind === "timed" && step.item.reason && <span className="text-muted">{step.item.reason}</span>}
+              <button onClick={() => setGuide(name)} className="font-semibold text-you">How to</button>
+            </p>
+          </div>
+
+          {step.kind === "strength" ? (
+            <>
+              {workout.plan?.circuit && (
+                <p className="rounded-2xl bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+                  Circuit: one set here, then move on. Rest {workout.plan.circuit.round_rest} s after each round.
+                </p>
+              )}
+              {renderLift(step.exerciseId, true)}
+              {restUntil && (
+                <RestRing
+                  until={restUntil}
+                  total={targetFor(step.exerciseId).rest}
+                  onAdd={(sec) => setRestUntil((t) => secondsFromNow(sec, t))}
+                  onDone={() => setRestUntil(null)}
+                />
+              )}
+            </>
+          ) : (
+            <div className="flex flex-col items-center gap-3">
+              <TimedRing
+                key={stepKey(step)}
+                seconds={step.item.seconds}
+                section={section}
+                disabled={finished}
+                onComplete={() => {
+                  if (!stepDone(step)) void toggleBlock(step.item, step.section);
+                }}
+              />
+              <button
+                disabled={finished}
+                onClick={() => void toggleBlock(step.item, step.section)}
+                className={`h-12 w-full rounded-2xl font-bold ${timedDone ? "border border-line bg-white text-muted" : "bg-you-gradient text-black"}`}
+              >
+                {timedDone ? "Undo done" : "Mark done"}
+              </button>
+            </div>
+          )}
+        </section>
+
+        {!finished && (
+          <button onClick={() => setPicking(true)} className="w-full text-center text-sm font-semibold text-muted">
+            + Add an exercise
+          </button>
+        )}
+
+        {(isLast || allDone) && finishControls}
+
+        <nav className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 mx-auto w-full max-w-md px-4" aria-label="Step navigation">
+          <div className="flex gap-2 rounded-3xl border border-line bg-white/95 p-2 shadow-[0_12px_32px_-12px_rgb(16_24_40/0.35)] backdrop-blur">
+            <button
+              onClick={() => go(current - 1)}
+              disabled={current === 0}
+              className="h-12 rounded-2xl border border-line px-4 font-semibold disabled:opacity-30"
+              aria-label="Previous step"
+            >
+              ‹ Back
+            </button>
+            {isLast ? (
+              <button onClick={() => setConfirmFinish(true)} disabled={finished} className="h-12 flex-1 truncate rounded-2xl bg-button-gradient px-4 font-bold text-white disabled:opacity-50">
+                Finish workout
+              </button>
+            ) : (
+              <button
+                onClick={() => go(current + 1)}
+                className={`h-12 flex-1 truncate rounded-2xl px-4 font-bold ${doneFlags[current] ? "bg-button-gradient text-white" : "border border-line bg-white text-text"}`}
+              >
+                Next{nextName ? `: ${nextName}` : ""} ›
+              </button>
+            )}
+          </div>
+        </nav>
+
+        {guide && <ExerciseGuideSheet name={guide} onClose={() => setGuide(null)} />}
+        {picking && (
+          <ExercisePicker
+            exercises={library.filter((e) => kindOf(e) === "strength")}
+            location={location}
+            onPick={(e) => void addExercise(e)}
+            onClose={() => setPicking(false)}
+          />
+        )}
+      </GuidedFrame>
+    );
+  }
+
+  return (
+    <div className="space-y-4 pb-16">
+      <header className="flex items-center justify-between gap-3 px-1">
+        <div className="min-w-0">
+          <Link href="/lift" className="text-sm text-muted">‹ Lift</Link>
+          <h1 className="truncate text-2xl font-semibold tracking-tight">{workout.name}</h1>
+          <p className="text-xs text-muted">
+            {location ? location.name : "Anywhere"}
+            {workout.started_at && !finished && <> · <Elapsed since={workout.started_at} /></>}
+            {finished && " · Finished"}
+          </p>
+        </div>
+        {order.length + (workout.plan ? workout.plan.warmup.length + workout.plan.cardio.length + workout.plan.stretch.length : 0) > 0 && (
+          <button onClick={() => setView("guided")} className="shrink-0 rounded-full bg-button-gradient px-3.5 py-1.5 text-sm font-semibold text-white shadow-sm">
+            Guided
+          </button>
+        )}
+      </header>
+
+      {error && <p className="rounded-2xl bg-danger/10 px-4 py-3 text-sm text-danger">{error}</p>}
+
+      {workout.plan?.note && <p className="rounded-2xl bg-surface px-4 py-3 text-sm text-muted">{workout.plan.note}</p>}
+      {workout.plan?.joint && (
+        <p className="px-1 text-xs text-muted">Joint session: same exercises, take turns. Your weights come from your own history.</p>
+      )}
+
+      {workout.plan && workout.plan.warmup.length > 0 && (
+        <TimedSection
+          title="Warm-up"
+          section="warmup"
+          hint="Easy pace, then moving stretches"
+          items={workout.plan.warmup}
+          blocks={blocks}
+          byId={byId}
+          finished={finished}
+          onToggle={(i, sec) => void toggleBlock(i, sec)}
+          onTimer={(i) => setTimer({ until: secondsFromNow(i.seconds), name: byId.get(i.exercise_id)?.name ?? "Timer" })}
+          onGuide={setGuide}
+        />
+      )}
+
+      {workout.plan?.circuit && (
+        <p className="rounded-2xl border border-you/40 px-4 py-3 text-sm">
+          Circuit: one set of each exercise in order, then rest {workout.plan.circuit.round_rest} s. {workout.plan.circuit.rounds} rounds.
+        </p>
+      )}
+
+      {order.map((exerciseId) => renderLift(exerciseId))}
 
       {workout.plan && workout.plan.cardio.length > 0 && (
         <TimedSection
@@ -418,28 +616,8 @@ export function ActiveSession({ workoutId, userId }: { workoutId: string; userId
 
       {order.length === 0 && !workout.plan && <p className="px-1 text-sm text-muted">Add your first exercise to get started.</p>}
 
-      {!finished && (
-        <>
-          <Button variant="ghost" className="w-full" onClick={() => setPicking(true)}>+ Add exercise</Button>
-          {confirmFinish ? (
-            <Card className="space-y-3">
-              <p className="text-sm">
-                {logged === 0
-                  ? "Nothing logged. This will discard the workout."
-                  : `Finish with ${sets.length} ${sets.length === 1 ? "set" : "sets"}${blocks.length ? ` and ${blocks.length} timed ${blocks.length === 1 ? "item" : "items"}` : ""} logged? It counts toward today's streak.`}
-              </p>
-              <div className="grid grid-cols-2 gap-3">
-                <Button variant="ghost" onClick={() => setConfirmFinish(false)}>Keep going</Button>
-                <Button variant={logged === 0 ? "danger" : "primary"} disabled={busy} onClick={() => void finish()}>
-                  {logged === 0 ? "Discard" : "Finish"}
-                </Button>
-              </div>
-            </Card>
-          ) : (
-            <Button className="w-full" onClick={() => setConfirmFinish(true)}>Finish workout</Button>
-          )}
-        </>
-      )}
+      {!finished && <Button variant="ghost" className="w-full" onClick={() => setPicking(true)}>+ Add exercise</Button>}
+      {finishControls}
 
       {restUntil && !timer && <RestTimer until={restUntil} onAdd={(s) => setRestUntil((t) => secondsFromNow(s, t))} onDone={() => setRestUntil(null)} />}
       {timer && (
@@ -567,5 +745,15 @@ function TimedSection({
         })}
       </ul>
     </section>
+  );
+}
+
+/** Wraps the guided view so a horizontal swipe moves between steps. */
+function GuidedFrame({ children, onNext, onPrev }: { children: React.ReactNode; onNext: () => void; onPrev: () => void }) {
+  const swipe = useSwipe(onNext, onPrev);
+  return (
+    <div className="space-y-4 pb-40" {...swipe}>
+      {children}
+    </div>
   );
 }
